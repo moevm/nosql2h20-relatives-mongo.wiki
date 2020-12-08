@@ -1,6 +1,6 @@
-### NoSQL
+# NoSQL
 
-## 1. Mongo DB
+## Mongo DB
 
 ![](https://github.com/moevm/nosql2h20-relatives-mongo/blob/master/demo/ModelMongo.jpg?raw=true)
 
@@ -67,7 +67,7 @@ db.dynasty.insert_many([{
 
 
 
-## 2. Neo4jl
+## Neo4jl
 
 ![](https://github.com/moevm/nosql2h20-relatives-mongo/blob/master/demo/ModelNEO4J.jpg?raw=true)
 
@@ -99,7 +99,7 @@ RETURN a,b
 
 
 
-### SQL
+# SQL
 
 ![](https://github.com/moevm/nosql2h20-relatives-mongo/blob/master/demo/ModelSQL.jpg?raw=true)
 
@@ -136,7 +136,7 @@ V(фактический)= 417792b
 
 DELETE FROM Person WHERE _id = '12' - удалить из таблицы человека с id равным 10.
 
-Оценка:
+# Оценка:
 
 Для задачи построения генеалогических деревьев БД на SQL не подходит, так как она
 не дает возможности построения графов.
