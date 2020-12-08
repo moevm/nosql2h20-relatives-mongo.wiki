@@ -5,24 +5,24 @@
 ![](https://github.com/moevm/nosql2h20-relatives-mongo/blob/master/demo/ModelMongo.jpg?raw=true)
 
 Модель состоит из 2 коллекций:
-	Person - хранит информацию о человеке
-		* _id - int64 - уникальный идентификатор человека
-		* Name - String - имя
-		* Date of birth - Date - дата рождения
-		* Date of death - Date - дата смерти
-		* Gender - String - пол (мужской/женский)
-		* Dynasty - Object - название династии, к которой принадлежит человек
-		* Parents - Object - родители, если есть
-			* p_id - Array[Object] - список родителей
-		* Children - Object - дети, если есть
-			* с_id - Array[Object] - список детей
-	Dynasty - хранит информацию о династии
-		* _id - int64 - уникальный идентификатор династии
-		* Name - String - название династии
-		* Founder - Object - основатель династии
-			* f_id - int64 - идентификатор основателя
+1) Person - хранит информацию о человеке
+* _id - int64 - уникальный идентификатор человека
+* Name - String - имя
+* Date of birth - Date - дата рождения
+* Date of death - Date - дата смерти
+* Gender - String - пол (мужской/женский)
+* Dynasty - Object - название династии, к которой принадлежит человек
+* Parents - Object - родители, если есть
+* * p_id - Array[Object] - список родителей
+* Children - Object - дети, если есть
+* * с_id - Array[Object] - список детей
+2) Dynasty - хранит информацию о династии
+* _id - int64 - уникальный идентификатор династии
+* Name - String - название династии
+* Founder - Object - основатель династии
+* * f_id - int64 - идентификатор основателя
 
-Оценка объема:
+**Оценка объема:**
 	1) PERSON
 		* _id - int64  V=8b
 		* Name - String - V=50b (в среднем случае)
@@ -37,8 +37,7 @@
 		* Name - String - V=50b
 		* Founder - Object V=12b
 
-В среднем будем считать, что у каждого человека есть два ребенка, количество человек
-- N.
+В среднем будем считать, что у каждого человека есть два ребенка, количество человек = N.
 Допустим, что в нашей БД династий в 5 раз меньше, чем людей, тогда можно посчитать примерный объем.
 Тогда:
 V = 8*N + 50*N + 64*N + N + 24*N + 24*N + 12*N + N/5*8 + N/5*50 + N/5*12 = 197Nb
@@ -71,18 +70,17 @@ db.dynasty.insert_many([{
 
 ![](https://github.com/moevm/nosql2h20-relatives-mongo/blob/master/demo/ModelNEO4J.jpg?raw=true)
 
-Модель состоит из двух сущностей - Person и Dynasty. Они связаны между собой ссылками. 
-Каждый Person должен принадлежать к Dynasty, а Dynasty должна иметь основателя.
+Модель состоит из двух сущностей - Person и Dynasty. Они связаны между собой ссылками. Каждый Person должен принадлежать к Dynasty, а Dynasty должна иметь основателя.
 Метками узлов являются:
-	Person:
-		* _id - short - уникальный идентификатор человека
-		* Name - String - имя
-		* Date of birth - String - дата рождения
-		* Date of death - String - дата смерти
-		* Gender - Char - пол (m/f)
-	Dynasty:
-		* _id - short - уникальный идентификатор династии
-		* Name - String - название династии
+1) Person:
+* _id - short - уникальный идентификатор человека
+* Name - String - имя
+* Date of birth - String - дата рождения
+* Date of death - String - дата смерти
+* Gender - Char - пол (m/f)
+2) Dynasty:
+* _id - short - уникальный идентификатор династии
+* Name - String - название династии
 
 V = 2*N + 50*2*N + 10*2*2*N + 2*N + 2*N/5 + 50*2*N/5 = 164,4b
 N = 1000, M = 10
@@ -126,6 +124,7 @@ Person и Parents. Создать для этого отдельную табл�
 		* id - уникальный идентификатор человека
 		* parent1 - имя первого родителя
 		* parent2 - имя второго родителя
+
 V = 4*N + 50*N + N + 8*2*N + 50*N + 4*N/5 + 50*N/5 +50*N/5 + 50*N/5 + 50*N/5 + 4*N +100*N = 244,8N
 N = 16
 V = 3916,8b
