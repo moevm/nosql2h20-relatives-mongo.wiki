@@ -19,6 +19,6 @@
 
 **ALERT:**   В прототипе будут 1-3 сценарии.
 
-#Макет
+# Макет
 
 ![](https://github.com/moevm/nosql2h20-relatives-mongo/blob/master/demo/NoSQL.png?raw=true)
