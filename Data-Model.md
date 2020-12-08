@@ -57,20 +57,33 @@ V(фактический) = 1705b
 **Примеры запросов:**
 
 >db.person.insert_many([{
+>
 >	'_id' : id,
+>
 >	'Name' : Name,
+>
 >	'Date of birth' : 12.12.1200,
+>
 >	'Date of death' : 24.05.1245,
+>
 >	'Gender' : m,
+>
 >	'Dynasty' : Dynasty,
+>
 >	'Parents' : parents,
+>
 >	'Children' : children
+>
 >}])
 
 >db.dynasty.insert_many([{
+>
 >	'_id' : id,
+>
 >	'Name' : Dynasty,
+>
 >	'Founder' : Name
+>
 >}])
 
 
@@ -104,9 +117,13 @@ V = 2630,4
 >CREATE (person{...}) - добавить человека
 
 >создать отношение
+>
 >MATCH (a:person), (b:dynasty)
+>
 >	WHERE a.name = "Person" AND b.name = "Dynasty"
+>
 >CREATE (a)-[:Belongs_to]->(b)
+>
 >RETURN a,b
 
 
